@@ -71,12 +71,12 @@ export function Hero({ email }: { email: string }) {
     >
       {/* top meta strip */}
       <motion.div
-        className="flex flex-wrap items-center justify-between gap-3 border-b border-ink/15 pb-4"
+        className="md:flex flex-wrap items-center justify-between gap-3 border-b border-ink/15 pb-4  hidden"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 1, delay: 0.15 }}
       >
-        <span className="label text-ink/55">
+        <span className="label text-ink/55 ">
           Portfolio — Selected work &amp; stories
         </span>
         <span className="label flex items-center gap-2 text-ink/55">
@@ -88,7 +88,7 @@ export function Hero({ email }: { email: string }) {
         </span>
       </motion.div>
 
-      <div className="grid flex-1 items-end gap-10 pt-10 lg:grid-cols-12 lg:gap-8">
+      <div className="grid flex-1 items-end gap-10 md:pt-10 lg:grid-cols-12 lg:gap-8">
         <div className="lg:col-span-8">
           <MaskLine className="label text-ink/60">Social media creative</MaskLine>
 

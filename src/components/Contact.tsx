@@ -101,13 +101,13 @@ export function Footer() {
     <footer className="bg-paper px-5 pb-8 md:px-10">
       <div className="mx-auto max-w-[1500px]">
         <div className="flex flex-col gap-6 border-t border-ink/15 pt-6 sm:flex-row sm:items-center sm:justify-between">
-          <a href="#top" className="group flex items-baseline gap-2">
+          <a href="#top" className="group flex items-center justify-center gap-2">
             <span className="font-display text-lg">MB</span>
-            <span className="label text-[9.5px] text-ink/45">
+            <span className="label md:text-[9.5px] text-[9.0px] text-ink/45">
               Mary Boateng — {contact.role}
             </span>
           </a>
-          <nav className="flex flex-wrap gap-x-6 gap-y-2">
+          <nav className="md:flex hidden flex-wrap gap-x-6 gap-y-2">
             {[
               { l: "About", h: "#about" },
               { l: "Work", h: "#work" },
