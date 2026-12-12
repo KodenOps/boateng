@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Magnetic } from "./interactive";
 import { MaskLine } from "./motion-bits";
-import ananse from "../assets/ananse.jpg";
+import mary from "../assets/mary.webp";
 
 const words = ["ignore.", "scroll past.", "forget."];
 const EASE = [0.16, 1, 0.3, 1] as const;
@@ -158,16 +158,18 @@ export function Hero({ email }: { email: string }) {
           </div>
 
           <div className="group relative mt-4 rotate-[-3deg] bg-paper p-2 shadow-[0_18px_40px_-24px_rgba(20,17,14,0.55)] transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] hover:rotate-0">
-            <div className="overflow-hidden">
+            <div className="relative aspect-[4/5] overflow-hidden bg-[radial-gradient(125%_95%_at_50%_10%,#f7f0e4_0%,#e8dac4_60%,#cfbfa7_100%)] px-4 pt-5">
               <img
-                src={ananse}
-                alt="African inspired prints and design tools on a studio desk"
-                className="aspect-[4/3] w-full object-cover transition-transform duration-[1.2s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
+                src={mary}
+                alt="Portrait of Mary Boateng"
+                className="h-full w-full object-contain object-bottom transition-transform duration-[1.2s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.02] [filter:sepia(0.18)_saturate(1.06)_contrast(1.03)_brightness(1.02)]"
               />
+              <span className="pointer-events-none absolute inset-0 bg-clay/15 mix-blend-multiply" />
+              <span className="pointer-events-none absolute inset-x-0 bottom-0 h-1/5 bg-gradient-to-t from-ink/12 to-transparent" />
             </div>
             <div className="flex items-center justify-between px-1 pb-1 pt-2">
-              <span className="label text-ink/50">Case 03 — Ananse</span>
-              <span className="label text-ember">&#8599;</span>
+              <span className="label text-ink/55">Mary Boateng</span>
+              <span className="label text-ember">Social media creative</span>
             </div>
           </div>
         </motion.div>
