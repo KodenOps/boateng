@@ -52,7 +52,7 @@ function Seal() {
         </defs>
         <text className="fill-ink text-[13px] uppercase" letterSpacing="4.4">
           <textPath href="#seal-circle" startOffset="0%">
-            Mary Boateng · Social Media Creative · Editor ·
+            Mary Boateng · Social Media Creative ·
           </textPath>
         </text>
       </svg>
