@@ -7,9 +7,30 @@ import {
   useSpring,
   useTransform,
 } from "motion/react";
-import type { ReactNode } from "react";
+import type { ReactNode, RefObject } from "react";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
+
+/*
+ * Text that is already on screen when the page loads must not wait for an
+ * intersection observer, or it can stay hidden (the hero lines did on some
+ * phones). Mark it visible straight away and let the normal transition play.
+ */
+function useOnScreenAtMount<T extends HTMLElement>(ref: RefObject<T | null>) {
+  const [onScreen, setOnScreen] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (typeof window === "undefined") return;
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight * 1.05 && rect.bottom > -1) {
+      setOnScreen(true);
+    }
+  }, [ref]);
+
+  return onScreen;
+}
 
 /* ---------- generic in-view reveal ---------- */
 export function Reveal({
@@ -24,12 +45,17 @@ export function Reveal({
   className?: string;
 }) {
   const reduce = useReducedMotion();
+  const ref = useRef<HTMLDivElement>(null);
+  const inView = useInView(ref, { once: true, margin: "-8% 0px -12% 0px" });
+  const onMount = useOnScreenAtMount(ref);
+  const show = reduce || inView || onMount;
+
   return (
     <motion.div
+      ref={ref}
       className={className}
       initial={reduce ? undefined : { opacity: 0, y }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-8% 0px -12% 0px" }}
+      animate={show ? { opacity: 1, y: 0 } : undefined}
       transition={{ duration: 0.9, delay, ease: EASE }}
     >
       {children}
@@ -48,14 +74,19 @@ export function MaskLine({
   className?: string;
 }) {
   const reduce = useReducedMotion();
+  const ref = useRef<HTMLSpanElement>(null);
+  const inView = useInView(ref, { once: true, margin: "-5% 0px -5% 0px" });
+  const onMount = useOnScreenAtMount(ref);
+  const show = reduce || inView || onMount;
+
   return (
     <span className="block overflow-hidden pb-[0.06em]">
       <motion.span
+        ref={ref}
         className={className}
         style={{ display: "block", willChange: "transform" }}
         initial={reduce ? undefined : { y: "110%", rotate: 2 }}
-        whileInView={{ y: "0%", rotate: 0 }}
-        viewport={{ once: true, margin: "-5% 0px -5% 0px" }}
+        animate={show ? { y: "0%", rotate: 0 } : undefined}
         transition={{ duration: 1.1, delay, ease: EASE }}
       >
         {children}
